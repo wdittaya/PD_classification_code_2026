@@ -10,8 +10,8 @@ CS=np.logspace(0,2,4); GS=np.linspace(0.01,1,10)
 def load(path, variant):
     d=pd.read_csv(path).dropna().reset_index(drop=True)      # drops PD_14 half_Ahh3 (apq11Shimmer missing)
     feats=list(F)
-    if variant=='original': d=d[~((d.cohort=='UCI')&(d.subject=='S31'))]
-    else: d=d[~((d.cohort=='ChulaPD')&(d.subject=='PD_16'))]  # exact copy of PD_09
+    d=d[~((d.cohort=='UCI')&(d.subject=='S31'))]              # not in the subject table of Little et al. (2009)
+    if variant!='original': d=d[~((d.cohort=='ChulaPD')&(d.subject=='PD_16'))]  # exact copy of PD_09
     if variant=='corrected_noRPDE': feats.remove('RPDE')
     return d.reset_index(drop=True), feats
 def f1m(y,p):   # sklearn f1_macro over labels present in y or p
